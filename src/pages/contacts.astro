@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contacts = [
+  {
+    label: 'Телефон',
+    value: '+7 (343) 287-03-97',
+    href: 'tel:+73432870397',
+    note: 'Звонки в рабочее время',
+  },
+  {
+    label: 'Электронная почта',
+    value: 'office@pmka.su',
+    href: 'mailto:office@pmka.su',
+    note: 'Для документов и официальных запросов',
+  },
+  {
+    label: 'Почтовый адрес',
+    value: '620026, Россия, Свердловская область, г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж',
+    href: null,
+    note: 'Офис коллегии',
+  },
+];
+---
+
+<BaseLayout title="Контакты — Первая международная коллегия адвокатов Свердловской области">
+  <main class="bg-cream min-h-screen pb-20">
+    
+    <!-- Шапка -->
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Контакты</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+          Контакты
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Свяжитесь удобным способом или приезжайте в офис — мы работаем в Екатеринбурге.
+        </p>
+      </div>
+    </section>
+
+    <!-- Основной контент -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+
+      <!-- Контактные карточки -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {contacts.map((c) => (
+          <div class="bg-white rounded-2xl border border-navy-100 shadow-sm p-6 flex flex-col">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-gold-600 mb-2">{c.label}</p>
+            {c.href ? (
+              <a href={c.href} class="font-serif text-lg sm:text-xl font-bold text-navy-950 hover:text-gold-600 transition-colors break-words">
+                {c.value}
+              </a>
+            ) : (
+              <p class="font-serif text-lg sm:text-xl font-bold text-navy-950 leading-snug">{c.value}</p>
+            )}
+            <p class="text-xs text-navy-500 mt-2">{c.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Реквизиты -->
+      <div class="bg-white rounded-2xl border border-navy-100 shadow-sm p-6 sm:p-8">
+        <h2 class="font-serif text-xl font-bold text-navy-950 mb-4">Реквизиты</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-navy-700">
+          <p><span class="text-navy-500">Полное наименование:</span> Первая международная коллегия адвокатов Свердловской области</p>
+          <p><span class="text-navy-500">ОГРН:</span> 1136600001493</p>
+          <p><span class="text-navy-500">ИНН:</span> 6685994150</p>
+          <p><span class="text-navy-500">Председатель президиума:</span> Фетисов Сергей Андреевич</p>
+        </div>
+      </div>
+
+      <!-- Карта и маршрут -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
+        
+        <!-- Карта -->
+        <div class="bg-white rounded-2xl border border-navy-100 shadow-sm overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-navy-100">
+            <h2 class="font-serif text-xl font-bold text-navy-950">Мы на карте</h2>
+            <p class="text-sm text-navy-600 mt-1">г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж</p>
+          </div>
+          <div class="aspect-[4/3] sm:aspect-[16/10] bg-navy-100 relative">
+            <div style="position:relative;overflow:hidden;"><a href="https://yandex.com/maps/org/pervaya_mezhdunarodnaya_kollegiya_advokatov_sverdlovskoy_oblasti/1249540847/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Первая международная коллегия адвокатов Свердловской области</a><a href="https://yandex.com/maps/54/yekaterinburg/category/attorney/184105616/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Адвокаты в Екатеринбурге</a><a href="https://yandex.com/maps/54/yekaterinburg/category/legal_services/184105630/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:28px;">Юридические услуги в Екатеринбурге</a><iframe src="https://yandex.com/map-widget/v1/?indoorLevel=1&ll=60.626913%2C56.819809&mode=search&oid=1249540847&ol=biz&z=16.61" width="560" height="400" frameborder="1" allowfullscreen="true" style="position:relative;"></iframe></div>
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?um=constructor%3AВАШ_ID_КОНСТРУКТОРА&amp;source=constructor"
+              width="100%"
+              height="100%"
+              frameborder="0"
+              title="Карта проезда к офису ПМКА"
+              loading="lazy"
+              class="absolute inset-0 w-full h-full"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Как добраться -->
+        <aside class="bg-white rounded-2xl border border-navy-100 shadow-sm p-6 space-y-6">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-navy-950 mb-4">Как добраться</h2>
+            
+            <div class="space-y-4 text-sm text-navy-700 leading-relaxed">
+              <div>
+                <p class="font-semibold text-navy-950 mb-1">На общественном транспорте</p>
+                <p>
+                  Ближайшая остановка — <strong>«Фрунзе»</strong> (ул. Белинского) — около 6 минут пешком. 
+                  Также рядом остановка <strong>«Площадь Обороны»</strong> (трамваи 3, 6, 9, 10, 20, 21, 33) — около 10 минут пешком.
+                </p>
+                <p class="mt-2 text-xs text-navy-500">
+                  Автобусы: 1, 18, 37, 047, 76. Троллейбусы: 1, 5, 6, 9, 11. Маршрутка: 030.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-navy-100">
+                <p class="font-semibold text-navy-950 mb-1">На автомобиле</p>
+                <p>
+                  В навигаторе укажите: <strong>г. Екатеринбург, ул. Луначарского, 240/1</strong>. 
+                  Здание имеет 2 подъезд, офис коллегии расположен на 4 этаже.
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-navy-100">
+                <p class="font-semibold text-navy-950 mb-1">Ориентиры</p>
+                <p>
+                  Район Парковый, пересечение ул. Луначарского и ул. Большакова. 
+                  Вход со стороны улицы, вывеска «Первая международная коллегия адвокатов».
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR-код (опционально) -->
+          <div class="pt-4 border-t border-navy-100">
+            <p class="text-xs font-semibold text-navy-950 mb-2">Быстрый переход на карту</p>
+            <p class="text-xs text-navy-500 mb-3">
+              Наведите камеру телефона, чтобы открыть маршрут к офису.
+            </p>
+                        <img
+              src="/qr-map.png"
+              alt="QR-код для перехода на карту с офисом коллегии"
+              class="w-32 h-32 rounded-xl border border-navy-100 bg-white p-2 object-contain block"
+            />
+          </div>
+        </aside>
+      </div>
+
+      <!-- Форма быстрого обращения -->
+      <div class="bg-white rounded-2xl border border-navy-100 shadow-sm p-6 sm:p-10">
+        <div class="max-w-2xl mx-auto">
+          <h2 class="font-serif text-2xl text-navy-950 font-bold mb-2 text-center">Быстрое обращение</h2>
+          <p class="text-sm text-navy-600 text-center mb-8">
+            Опишите ситуацию — мы свяжемся с вами в рабочее время.
+          </p>
+
+          <form id="lead-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-navy-800 mb-1.5">Имя</label>
+              <input type="text" name="name" required placeholder="Как к вам обращаться" class="w-full px-4 py-2.5 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy-800 mb-1.5">Телефон</label>
+              <input type="tel" name="phone" required placeholder="+7 ___ ___-__-__" class="w-full px-4 py-2.5 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy-800 mb-1.5">Кратко о ситуации</label>
+              <textarea name="message" rows="3" placeholder="Опишите вашу ситуацию" class="w-full px-4 py-2.5 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none text-sm resize-none"></textarea>
+            </div>
+
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGr-qtbo9uG6fTas"></div>
+
+            <label class="flex items-start gap-2 text-xs text-navy-600">
+              <input type="checkbox" required class="mt-0.5" />
+              <span>Согласен с <a href="/privacy" class="text-gold-600 hover:underline">политикой конфиденциальности</a></span>
+            </label>
+
+            <button type="submit" id="submit-btn" class="w-full py-3 rounded-lg bg-navy-950 text-white font-semibold hover:bg-navy-800 transition-colors">
+              Отправить
+            </button>
+            <p id="form-status" class="text-sm text-center hidden"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Примечание -->
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Информация на сайте носит справочный характер и не является публичной офертой или обещанием результата. Правовая позиция по каждому делу формируется индивидуально после изучения документов.
+      </div>
+
+      <!-- Кнопка возврата -->
+      <div class="text-center">
+        <a href="/" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> Вернуться на главную
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Подключаем скрипт Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+        statusEl.classList.add('hidden');
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+          const response = await fetch('/.netlify/functions/send-lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            statusEl.textContent = '✅ Спасибо! Ваша заявка отправлена. Мы свяжемся с вами.';
+            statusEl.className = 'text-sm text-center text-green-600 font-medium mt-2';
+            form.reset();
+            if (window.turnstile) window.turnstile.reset();
+          } else {
+            throw new Error(result.error || 'Ошибка отправки');
+          }
+        } catch (error) {
+          console.error(error);
+          statusEl.textContent = '❌ Произошла ошибка. Пожалуйста, позвоните нам.';
+          statusEl.className = 'text-sm text-center text-red-600 font-medium mt-2';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Отправить';
+        }
+      });
+    }
+  </script>
+</BaseLayout>
