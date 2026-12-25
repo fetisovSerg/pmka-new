@@ -1,81 +1,264 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  { id: 'section-1', num: '01', title: 'Какие данные мы собираем' },
+  { id: 'section-2', num: '02', title: 'Цели обработки' },
+  { id: 'section-3', num: '03', title: 'Правовые основания и согласие' },
+  { id: 'section-4', num: '04', title: 'Передача и хранение данных' },
+  { id: 'section-5', num: '05', title: 'Права пользователя и отзыв согласия' },
+  { id: 'section-6', num: '06', title: 'Cookies и защита от спама' },
+  { id: 'section-7', num: '07', title: 'Контакты оператора' },
+];
 ---
 
 <BaseLayout title="Политика конфиденциальности — ПМКА">
-  <main class="bg-cream min-h-screen py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl shadow-sm p-8 sm:p-12 border border-navy-100">
+  <main class="bg-cream min-h-screen pb-20">
+    
+    <!-- Шапка страницы -->
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-12 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
-        <h1 class="font-serif text-3xl sm:text-4xl text-navy-950 font-bold mb-2">
+        <!-- Хлебные крошки -->
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Политика конфиденциальности</span>
+        </nav>
+
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-gold-500/30 text-gold-400 text-[11px] font-semibold uppercase tracking-wider mb-4">
+          Правовая информация
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
           Политика конфиденциальности
         </h1>
-        <p class="text-sm text-navy-500 mb-8">Редакция от 25 декабря 2026 г.</p>
-
-        <div class="space-y-6 text-navy-800 leading-relaxed text-sm sm:text-base">
-          
-          <p>
-            Настоящая Политика конфиденциальности (далее — Политика) определяет порядок обработки и защиты персональных данных пользователей сайта <strong>pmka.su</strong> (далее — Сайт), который принадлежит <strong>Первой международной коллегии адвокатов Свердловской области</strong> (ОГРН 1136600001493, ИНН 6685994150, адрес: 620026, Россия, Свердловская область, г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж).
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">1. Какие данные мы собираем</h2>
-          <p>
-            При отправке формы обратной связи через Сайт Пользователь добровольно предоставляет следующие персональные данные:
-          </p>
-          <ul class="list-disc pl-6 space-y-1">
-            <li>имя (как к вам обращаться);</li>
-            <li>номер телефона;</li>
-            <li>текст описания ситуации.</li>
-          </ul>
-          <p>
-            Также автоматически могут собираться обезличенные технические данные (IP-адрес, данные cookies, информация о браузере, дата и время посещения, источник перехода) с помощью сервисов веб-аналитики и системы защиты от ботов.
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">2. Цели обработки</h2>
-          <p>Персональные данные Пользователя обрабатываются исключительно для:</p>
-          <ul class="list-disc pl-6 space-y-1">
-            <li>рассмотрения обращения и обратной связи по указанному номеру телефона;</li>
-            <li>проведения предварительной консультации и согласования условий оказания юридической помощи;</li>
-            <li>обеспечения работы и безопасности Сайта.</li>
-          </ul>
-          <p>
-            В соответствии со ст. 8 Федерального закона «Об адвокатской деятельности и адвокатуре в Российской Федерации» любые сведения, полученные от Пользователя, являются конфиденциальными и охраняются режимом адвокатской тайны.
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">3. Правовые основания и согласие</h2>
-          <p>
-            Обработка осуществляется на основании свободного, конкретного и информированного согласия Пользователя, которое он выражает путём установки отметки в соответствующем поле формы перед отправкой. Отправляя форму, Пользователь подтверждает согласие с настоящей Политикой в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">4. Передача и хранение данных</h2>
-          <p>
-            Данные хранятся и обрабатываются с использованием защищённых сервисов: хостинг-платформы Netlify, системы проверки от ботов Cloudflare Turnstile и мессенджера Telegram (для доставки уведомлений внутри коллегии). Доступ к поступающим сообщениям имеют только уполномоченные лица коллегии.
-          </p>
-          <p>
-            Мы не продаём и не передаём персональные данные третьим лицам, за исключением случаев, прямо предусмотренных законодательством РФ.
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">5. Права Пользователя и отзыв согласия</h2>
-          <p>
-            Пользователь вправе запросить уточнение, блокирование или удаление своих персональных данных, а также отозвать согласие на обработку, направив обращение на адрес электронной почты <a href="mailto:office@pmka.su" class="text-gold-600 hover:underline">office@pmka.su</a> или по почтовому адресу коллегии. После получения отзыва данные будут удалены в срок, не превышающий 30 дней, если отсутствуют иные законные основания для их хранения.
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">6. Cookies и защита от спама</h2>
-          <p>
-            Сайт использует сервис Cloudflare Turnstile для защиты формы от автоматических спам-рассылок, а также может использовать cookies для корректной работы интерфейса и аналитики. Продолжая пользоваться Сайтом, вы соглашаетесь с использованием технических файлов cookies.
-          </p>
-
-          <h2 class="font-serif text-xl text-navy-950 font-bold pt-4">7. Контакты</h2>
-          <p>
-            Оператор персональных данных:<br />
-            Первая международная коллегия адвокатов Свердловской области<br />
-            Адрес: 620026, г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж<br />
-            Телефон: <a href="tel:+73432870397" class="text-gold-600 hover:underline">+7 (343) 287-03-97</a><br />
-            E-mail: <a href="mailto:office@pmka.su" class="text-gold-600 hover:underline">office@pmka.su</a>
-          </p>
-
-        </div>
+        
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Порядок обработки и защиты персональных данных пользователей сайта Первой международной коллегии адвокатов Свердловской области.
+        </p>
+        
+        <p class="text-xs text-navy-400 mt-4">
+          Редакция от 25 декабря 2026 г.
+        </p>
       </div>
-    </div>
+    </section>
+
+    <!-- Основной контент -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 items-start">
+        
+        <!-- Боковое оглавление (на десктопе) -->
+        <aside class="hidden lg:block sticky top-28">
+          <div class="bg-white rounded-xl border border-navy-100 shadow-sm p-5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-navy-500 mb-3">
+              Содержание
+            </p>
+            <nav class="space-y-1">
+              {sections.map((s) => (
+                <a
+                  href={`#${s.id}`}
+                  class="flex items-baseline gap-2.5 px-2.5 py-2 rounded-lg text-sm text-navy-700 hover:text-navy-950 hover:bg-cream transition-colors leading-snug"
+                >
+                  <span class="text-[11px] font-semibold text-gold-600 shrink-0">{s.num}</span>
+                  <span>{s.title}</span>
+                </a>
+              ))}
+            </nav>
+            <div class="mt-5 pt-4 border-t border-navy-100">
+              <a
+                href="/#contact"
+                class="block w-full text-center py-2.5 px-3 rounded-lg bg-navy-950 text-white text-xs font-semibold hover:bg-navy-800 transition-colors"
+              >
+                Задать вопрос
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Карточка документа -->
+        <div class="bg-white rounded-2xl shadow-sm border border-navy-100 overflow-hidden">
+          <div class="h-1.5 bg-gradient-to-r from-gold-500 via-gold-400 to-navy-900"></div>
+          
+          <div class="p-6 sm:p-10 lg:p-12">
+            
+            <!-- Вводный абзац -->
+            <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8">
+              Настоящая Политика конфиденциальности (далее — Политика) определяет порядок обработки и защиты персональных данных пользователей сайта <strong class="text-navy-950 font-semibold">pmka.su</strong> (далее — Сайт), который принадлежит <strong class="text-navy-950 font-semibold">Первой международной коллегии адвокатов Свердловской области</strong> (ОГРН 1136600001493, ИНН 6685994150, адрес: 620026, Россия, Свердловская область, г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж).
+            </p>
+
+            <div class="space-y-10 mt-10">
+
+              <!-- 1 -->
+              <section id="section-1" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">01</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Какие данные мы собираем
+                  </h2>
+                </div>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8 mb-4">
+                  При отправке формы обратной связи через Сайт Пользователь добровольно предоставляет следующие персональные данные:
+                </p>
+                <ul class="space-y-2.5 text-[15px] sm:text-base text-navy-800 mb-4 pl-1">
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span>
+                    <span>имя (как к вам обращаться);</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span>
+                    <span>номер телефона;</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span>
+                    <span>текст описания ситуации.</span>
+                  </li>
+                </ul>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8">
+                  Также автоматически могут собираться обезличенные технические данные (IP-адрес, данные cookies, информация о браузере, дата и время посещения, источник перехода) с помощью сервисов веб-аналитики и системы защиты от ботов.
+                </p>
+              </section>
+
+              <!-- 2 -->
+              <section id="section-2" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">02</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Цели обработки
+                  </h2>
+                </div>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8 mb-4">
+                  Персональные данные Пользователя обрабатываются исключительно для:
+                </p>
+                <ul class="space-y-2.5 text-[15px] sm:text-base text-navy-800 mb-6 pl-1">
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span>
+                    <span>рассмотрения обращения и обратной связи по указанному номеру телефона;</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span>
+                    <span>проведения предварительной консультации и согласования условий оказания юридической помощи;</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span>
+                    <span>обеспечения работы и безопасности Сайта.</span>
+                  </li>
+                </ul>
+
+                <!-- Выноска про адвокатскую тайну -->
+                <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5">
+                  <p class="text-sm sm:text-[15px] text-navy-900 leading-relaxed">
+                    <strong class="font-semibold">Адвокатская тайна.</strong> В соответствии со ст. 8 Федерального закона «Об адвокатской деятельности и адвокатуре в Российской Федерации» любые сведения, полученные от Пользователя, являются конфиденциальными и охраняются режимом адвокатской тайны.
+                  </p>
+                </div>
+              </section>
+
+              <!-- 3 -->
+              <section id="section-3" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">03</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Правовые основания и согласие
+                  </h2>
+                </div>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8">
+                  Обработка осуществляется на основании свободного, конкретного и информированного согласия Пользователя, которое он выражает путём установки отметки в соответствующем поле формы перед отправкой. Отправляя форму, Пользователь подтверждает согласие с настоящей Политикой в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».
+                </p>
+              </section>
+
+              <!-- 4 -->
+              <section id="section-4" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">04</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Передача и хранение данных
+                  </h2>
+                </div>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8 mb-4">
+                  Данные хранятся и обрабатываются с использованием защищённых сервисов: хостинг-платформы Netlify, системы проверки от ботов Cloudflare Turnstile и мессенджера Telegram (для доставки уведомлений внутри коллегии). Доступ к поступающим сообщениям имеют только уполномоченные лица коллегии.
+                </p>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8">
+                  Мы не продаём и не передаём персональные данные третьим лицам, за исключением случаев, прямо предусмотренных законодательством РФ.
+                </p>
+              </section>
+
+              <!-- 5 -->
+              <section id="section-5" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">05</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Права пользователя и отзыв согласия
+                  </h2>
+                </div>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8">
+                  Пользователь вправе запросить уточнение, блокирование или удаление своих персональных данных, а также отозвать согласие на обработку, направив обращение на адрес электронной почты <a href="mailto:office@pmka.su" class="text-gold-600 font-medium hover:underline">office@pmka.su</a> или по почтовому адресу коллегии. После получения отзыва данные будут удалены в срок, не превышающий 30 дней, если отсутствуют иные законные основания для их хранения.
+                </p>
+              </section>
+
+              <!-- 6 -->
+              <section id="section-6" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">06</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Cookies и защита от спама
+                  </h2>
+                </div>
+                <p class="text-navy-800 text-[15px] sm:text-base leading-7 sm:leading-8">
+                  Сайт использует сервис Cloudflare Turnstile для защиты формы от автоматических спам-рассылок, а также может использовать cookies для корректной работы интерфейса и аналитики. Продолжая пользоваться Сайтом, вы соглашаетесь с использованием технических файлов cookies.
+                </p>
+              </section>
+
+              <!-- 7 -->
+              <section id="section-7" class="scroll-mt-28 pt-8 border-t border-navy-100">
+                <div class="flex items-baseline gap-3 mb-4">
+                  <span class="font-serif text-lg font-bold text-gold-600">07</span>
+                  <h2 class="font-serif text-xl sm:text-2xl text-navy-950 font-bold">
+                    Контакты оператора
+                  </h2>
+                </div>
+                
+                <div class="bg-navy-950 text-white rounded-xl p-6 sm:p-7">
+                  <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2">
+                    Оператор персональных данных
+                  </p>
+                  <p class="font-serif text-lg sm:text-xl font-bold mb-4">
+                    Первая международная коллегия адвокатов Свердловской области
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-navy-100">
+                    <div>
+                      <span class="block text-xs text-navy-400 mb-0.5">Адрес</span>
+                      <span>620026, г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж</span>
+                    </div>
+                    <div>
+                      <span class="block text-xs text-navy-400 mb-0.5">Телефон и почта</span>
+                      <a href="tel:+73432870397" class="block hover:text-gold-400 transition-colors font-medium">
+                        +7 (343) 287-03-97
+                      </a>
+                      <a href="mailto:office@pmka.su" class="block hover:text-gold-400 transition-colors">
+                        office@pmka.su
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+            <!-- Кнопки внизу -->
+            <div class="mt-12 pt-8 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <a href="/" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+                <span>←</span> Вернуться на главную
+              </a>
+              <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+                Задать вопрос адвокату
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
   </main>
 </BaseLayout>
