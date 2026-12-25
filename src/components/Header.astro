@@ -6,61 +6,95 @@ const nav = [
   { label: "Гражданам", href: "/individuals" },
   { label: "Международное право", href: "/international" },
   { label: "Кейсы", href: "/cases" },
+  { label: "Контакты", href: "/contacts" },
 ];
 ---
+
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-navy-100 shadow-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-20">
+    <div class="flex items-center justify-between h-20 gap-4">
       
       <!-- Логотип и название -->
       <a href="/" class="flex items-center gap-3 shrink-0 group">
         <div class="w-12 h-12 rounded-full border-2 border-dashed border-gold-400 flex items-center justify-center text-gold-500 text-[10px] uppercase font-bold tracking-wider group-hover:bg-gold-50 transition-colors">
           Лого
         </div>
-        <div class="flex flex-col">
-          <span class="font-serif text-navy-950 font-bold text-sm lg:text-base leading-tight">
+        <div class="flex flex-col max-w-[230px] xl:max-w-[260px]">
+          <span class="font-serif text-navy-950 font-bold text-xs sm:text-sm leading-tight">
             Первая международная коллегия адвокатов
           </span>
-          <span class="text-xs lg:text-sm text-navy-600 mt-0.5 font-medium">
+          <span class="text-[11px] sm:text-xs text-navy-600 mt-0.5 font-medium">
             Свердловской области
           </span>
         </div>
       </a>
       
-      <!-- Навигация для компьютеров -->
-      <nav class="hidden xl:flex items-center gap-5">
+      <!-- Навигация для компьютеров (от 1280px) -->
+      <nav class="hidden xl:flex items-center gap-3.5 2xl:gap-5">
         {nav.map((i) => (
-          <a href={i.href} class="text-sm font-medium text-navy-800 hover:text-gold-600 transition-colors whitespace-nowrap">
+          <a
+            href={i.href}
+            class="text-[13px] 2xl:text-sm font-medium text-navy-800 hover:text-gold-600 transition-colors whitespace-nowrap"
+          >
             {i.label}
           </a>
         ))}
       </nav>
 
-      <!-- Телефон и кнопка (скрыты на мобильных) -->
-      <div class="hidden lg:flex items-center gap-4 shrink-0">
-        <a href="tel:+73432870397" class="text-sm font-bold text-navy-950 hover:text-gold-600 whitespace-nowrap">
+      <!-- Телефон и кнопка (на широких экранах) -->
+      <div class="hidden xl:flex items-center gap-3 shrink-0">
+        <a
+          href="tel:+73432870397"
+          class="text-xs 2xl:text-sm font-bold text-navy-950 hover:text-gold-600 whitespace-nowrap"
+        >
           +7 (343) 287-03-97
         </a>
-        <a href="#contact" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors whitespace-nowrap shadow-sm">
+        <a
+          href="/#contact"
+          class="inline-flex items-center px-4 py-2.5 rounded-lg bg-gold-500 text-white text-xs 2xl:text-sm font-semibold hover:bg-gold-600 transition-colors whitespace-nowrap shadow-sm"
+        >
           Задать вопрос
         </a>
       </div>
 
-      <!-- Кнопка мобильного меню (видна только на мобильных) -->
-      <button id="mobile-menu-btn" class="lg:hidden p-2 text-navy-950 hover:text-gold-500 focus:outline-none">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
+      <!-- Телефон и кнопка мобильного меню (до 1280px) -->
+      <div class="flex items-center gap-2 xl:hidden shrink-0">
+        <a
+          href="tel:+73432870397"
+          class="hidden sm:inline-block text-sm font-bold text-navy-950 hover:text-gold-600 whitespace-nowrap mr-1"
+        >
+          +7 (343) 287-03-97
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          class="p-2 text-navy-950 hover:text-gold-500 focus:outline-none"
+        >
+          <svg id="icon-open" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="icon-close" class="w-8 h-8 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
 
     </div>
   </div>
 
-  <!-- Выпадающее мобильное меню -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-navy-100 absolute w-full shadow-lg">
+  <!-- Выпадающее мобильное меню (до 1280px) -->
+  <div
+    id="mobile-menu"
+    class="hidden xl:hidden bg-white border-t border-navy-100 absolute w-full shadow-lg max-h-[calc(100vh-5rem)] overflow-y-auto"
+  >
     <div class="px-4 pt-2 pb-6 space-y-1">
       {nav.map((i) => (
-        <a href={i.href} class="block px-3 py-3 rounded-md text-base font-medium text-navy-900 hover:text-gold-600 hover:bg-cream transition-colors">
+        <a
+          href={i.href}
+          class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-navy-900 hover:text-gold-600 hover:bg-cream transition-colors"
+        >
           {i.label}
         </a>
       ))}
@@ -68,8 +102,17 @@ const nav = [
         <a href="tel:+73432870397" class="block px-3 py-2 text-base font-bold text-navy-950">
           +7 (343) 287-03-97
         </a>
-        <a href="#contact" class="block px-3 py-3 rounded-lg bg-gold-500 text-white text-center font-semibold">
+        <a
+          href="/#contact"
+          class="mobile-nav-link block px-3 py-3 rounded-lg bg-gold-500 text-white text-center font-semibold hover:bg-gold-600 transition-colors"
+        >
           Задать вопрос
+        </a>
+        <a
+          href="/contacts"
+          class="mobile-nav-link block px-3 py-2.5 rounded-lg border border-navy-200 text-navy-950 text-center text-sm font-semibold hover:bg-cream transition-colors"
+        >
+          Адрес и схема проезда
         </a>
       </div>
     </div>
@@ -79,10 +122,24 @@ const nav = [
 <script>
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
 
   if (btn && menu) {
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
+    const toggleMenu = (open?: boolean) => {
+      const isHidden = menu.classList.contains('hidden');
+      const shouldOpen = typeof open === 'boolean' ? open : isHidden;
+
+      menu.classList.toggle('hidden', !shouldOpen);
+      iconOpen?.classList.toggle('hidden', shouldOpen);
+      iconClose?.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+    };
+
+    btn.addEventListener('click', () => toggleMenu());
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => toggleMenu(false));
     });
   }
 </script>
