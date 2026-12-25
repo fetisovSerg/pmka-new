@@ -85,16 +85,21 @@ const contacts = [
             <p class="text-sm text-navy-600 mt-1">г. Екатеринбург, ул. Луначарского, 240/1, 2 под., 4 этаж</p>
           </div>
           <div class="aspect-[4/3] sm:aspect-[16/10] bg-navy-100 relative">
-            <div style="position:relative;overflow:hidden;"><a href="https://yandex.com/maps/org/pervaya_mezhdunarodnaya_kollegiya_advokatov_sverdlovskoy_oblasti/1249540847/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Первая международная коллегия адвокатов Свердловской области</a><a href="https://yandex.com/maps/54/yekaterinburg/category/attorney/184105616/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Адвокаты в Екатеринбурге</a><a href="https://yandex.com/maps/54/yekaterinburg/category/legal_services/184105630/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:28px;">Юридические услуги в Екатеринбурге</a><iframe src="https://yandex.com/map-widget/v1/?indoorLevel=1&ll=60.626913%2C56.819809&mode=search&oid=1249540847&ol=biz&z=16.61" width="560" height="400" frameborder="1" allowfullscreen="true" style="position:relative;"></iframe></div>
-            <iframe
-              src="https://yandex.ru/map-widget/v1/?um=constructor%3AВАШ_ID_КОНСТРУКТОРА&amp;source=constructor"
-              width="100%"
-              height="100%"
-              frameborder="0"
-              title="Карта проезда к офису ПМКА"
-              loading="lazy"
-              class="absolute inset-0 w-full h-full"
-            ></iframe>
+            <div class="w-full h-full relative overflow-hidden">
+              <a href="https://yandex.com/maps/org/pervaya_mezhdunarodnaya_kollegiya_advokatov_sverdlovskoy_oblasti/1249540847/?utm_medium=mapframe&utm_source=maps" class="text-[#eee] text-xs absolute top-0 left-0 z-10">Первая международная коллегия адвокатов Свердловской области</a>
+              <a href="https://yandex.com/maps/54/yekaterinburg/category/attorney/184105616/?utm_medium=mapframe&utm_source=maps" class="text-[#eee] text-xs absolute top-[14px] left-0 z-10">Адвокаты в Екатеринбурге</a>
+              <a href="https://yandex.com/maps/54/yekaterinburg/category/legal_services/184105630/?utm_medium=mapframe&utm_source=maps" class="text-[#eee] text-xs absolute top-[28px] left-0 z-10">Юридические услуги в Екатеринбурге</a>
+              <iframe
+                src="https://yandex.com/map-widget/v1/org/pervaya_mezhdunarodnaya_kollegiya_advokatov_sverdlovskoy_oblasti/1249540847/?indoorLevel=1&ll=60.626913%2C56.819809&z=16.61"
+                width="100%"
+                height="100%"
+                frameborder="0"
+                allowfullscreen="true"
+                loading="lazy"
+                title="Карта: Первая международная коллегия адвокатов Свердловской области"
+                class="absolute inset-0 w-full h-full border-0"
+              ></iframe>
+            </div>
           </div>
         </div>
 
@@ -133,13 +138,13 @@ const contacts = [
             </div>
           </div>
 
-          <!-- QR-код (опционально) -->
+          <!-- QR-код -->
           <div class="pt-4 border-t border-navy-100">
             <p class="text-xs font-semibold text-navy-950 mb-2">Быстрый переход на карту</p>
             <p class="text-xs text-navy-500 mb-3">
               Наведите камеру телефона, чтобы открыть маршрут к офису.
             </p>
-                        <img
+            <img
               src="/qr-map.png"
               alt="QR-код для перехода на карту с офисом коллегии"
               class="w-32 h-32 rounded-xl border border-navy-100 bg-white p-2 object-contain block"
