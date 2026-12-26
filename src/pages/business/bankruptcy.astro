@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const areas = [
+  { title: 'Защита контролирующих лиц (КДЛ)', text: 'Собственники, директора, бенефициары и иные лица, чьи действия связывают с невозможностью погашения требований кредиторов. Защита строится на доказывании отсутствия причинной связи и разумности поведения.' },
+  { title: 'Оспаривание сделок должника', text: 'Сделки, совершённые в период подозрительности, могут быть оспорены. Анализ рисков и подготовка возражений.' },
+  { title: 'Включение в реестр требований', text: 'Представление интересов кредиторов при включении требований в реестр, возражения против необоснованных требований иных лиц.' },
+  { title: 'Сопровождение процедуры', text: 'Участие в собраниях кредиторов, взаимодействие с арбитражным управляющим, обжалование его действий.' },
+];
+
+const kdl = [
+  'Доказывание реального контроля, а не формальной должности.',
+  'Установление причинно-следственной связи между действиями лица и невозможностью погашения требований.',
+  'Ссылка на обычный предпринимательский риск и объективные рыночные факторы.',
+  'Разграничение ответственности нескольких КДЛ: суд обязан оценить вклад каждого.',
+];
+---
+
+<BaseLayout title="Банкротство и защита от субсидиарной ответственности — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/business" class="hover:text-gold-400 transition-colors">Бизнесу</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Банкротство и субсидиарная ответственность</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Банкротство и защита от субсидиарной ответственности
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Сопровождение процедур несостоятельности и защита контролирующих должника лиц при предъявлении требований.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Основные направления</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {areas.map((a) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{a.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">На чём строится защита КДЛ</h2>
+        <p class="text-navy-700 text-[15px] sm:text-base leading-7 mb-5">
+          Субсидиарная ответственность не наступает автоматически. Для её взыскания необходимо доказать недобросовестность и причинную связь. Защита направлена на проверку этих элементов.
+        </p>
+        <ul class="space-y-3 text-navy-800 text-[15px] sm:text-base">
+          {kdl.map((k) => (
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span><span>{k}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Информация о судебной практике и подходах носит справочный характер. Исход дела зависит от доказательств и обстоятельств. Адвокат не обещает положительного результата, но обеспечивает добросовестное выполнение согласованных действий.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/business" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Бизнесу»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Получить консультацию
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tasks = [
+  { title: 'Договорная работа', text: 'Разработка, экспертиза и сопровождение договоров. Проверка контрагентов и оценка правовых рисков сделки.' },
+  { title: 'Правовые заключения', text: 'Письменные разъяснения по вопросам применения законодательства, оценка перспектив спора, анализ судебной практики.' },
+  { title: 'Досудебное урегулирование', text: 'Подготовка претензий, ведение переписки с контрагентами, участие в переговорах, медиация.' },
+  { title: 'Взаимодействие с госорганами', text: 'Подготовка ответов на запросы, сопровождение проверок, обжалование актов в административном порядке.' },
+  { title: 'Корпоративные вопросы', text: 'Подготовка решений участников, уставов, сопровождение сделок с долями, реорганизация и ликвидация.' },
+  { title: 'Трудовые и кадровые документы', text: 'Локальные акты, трудовые договоры, урегулирование трудовых споров, соблюдение требований охраны труда.' },
+];
+
+const process = [
+  { step: '01', title: 'Диагностика', text: 'Изучаем документы, структуру бизнеса и текущие риски. Определяем объём и формат сопровождения.' },
+  { step: '02', title: 'Соглашение', text: 'Фиксируем перечень работ, сроки, порядок отчётности и стоимость. Без размытых формулировок.' },
+  { step: '03', title: 'Работа', text: 'Выполняем согласованные действия, при необходимости привлекаем профильных специалистов коллегии.' },
+  { step: '04', title: 'Отчётность', text: 'Предоставляем отчёт о выполненных действиях и документах. Доверитель вправе в любой момент уточнить статус.' },
+];
+---
+
+<BaseLayout title="Юридическое сопровождение бизнеса — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/business" class="hover:text-gold-400 transition-colors">Бизнесу</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Юридическое сопровождение</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Юридическое сопровождение (аутсорс)
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Текущая правовая поддержка компании без необходимости содержать в штате отдельного юриста.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Что входит в сопровождение</h2>
+        <p class="text-navy-700 text-[15px] sm:text-base leading-7 mb-6 max-w-3xl">
+          Перечень работ фиксируется в соглашении индивидуально. Ниже — типовые направления, с которыми чаще всего обращаются компании.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {tasks.map((t) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{t.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{t.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-6">Как строится работа</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {process.map((p) => (
+            <div class="rounded-xl border border-navy-100 p-5">
+              <span class="font-serif text-sm font-bold text-gold-600 block mb-2">{p.step}</span>
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{p.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Адвокат не вправе обещать положительный результат. В рамках сопровождения мы выполняем согласованные действия и информируем о рисках, однако итог зависит от совокупности обстоятельств, включая действия третьих лиц и решения суда.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/business" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Бизнесу»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Обсудить задачу
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
