@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const areas = [
+  {
+    title: 'Международное наследование',
+    text: 'Вступление в наследство, открывшееся за рубежом, или оформление наследства в РФ для иностранных граждан и лиц, проживающих за границей. Сопровождение апостиля и легализации документов.',
+  },
+  {
+    title: 'Семейные споры с иностранным элементом',
+    text: 'Расторжение брака с иностранцем или за границей, признание иностранных браков и разводов, раздел зарубежных активов, споры о детях и алиментах при переезде.',
+  },
+  {
+    title: 'Недвижимость и активы',
+    text: 'Сделки с недвижимостью за рубежом или в РФ для нерезидентов, защита права собственности, доверительное управление и планирование передачи активов.',
+  },
+  {
+    title: 'Признание иностранных документов',
+    text: 'Апостиль, консульская легализация, переводы и нотариальное удостоверение документов для использования в судах и госорганах разных стран.',
+  },
+  {
+    title: 'Трансграничные переговоры',
+    text: 'Досудебное урегулирование и медиация по частным и семейным вопросам, согласование интересов сторон с учётом норм двух и более правопорядков.',
+  },
+  {
+    title: 'Взаимодействие с иностранными адвокатами',
+    text: 'Координация работы с местными адвокатами и нотариусами за рубежом, единая стратегия и контроль сроков.',
+  },
+];
+
+const steps = [
+  'Анализ документов, родственных связей и юрисдикций, где находятся активы или открыто наследство.',
+  'Определение применимого права и компетентного органа (суд, нотариус, реестр).',
+  'Оформление апостиля, переводов и доверенностей, подготовка процессуальной позиции.',
+  'Представительство в РФ и координация действий с зарубежными партнёрами до исполнения решения.',
+];
+---
+
+<BaseLayout title="Трансграничные семейные и имущественные вопросы — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/international" class="hover:text-gold-400 transition-colors">Международное право</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Трансграничные вопросы граждан</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Трансграничные семейные и имущественные вопросы
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Правовая помощь гражданам, когда спор или имущественные интересы выходят за пределы одной юрисдикции.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Типовые ситуации</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {areas.map((a) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{a.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Порядок работы</h2>
+        <ul class="space-y-3 text-navy-800 text-[15px] sm:text-base">
+          {steps.map((s) => (
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span><span>{s}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> В трансграничных вопросах особенно важны сроки, формы документов и правильный выбор юрисдикции. Правовая позиция формируется индивидуально после изучения документов и обстоятельств дела.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/international" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Международное право»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Получить консультацию
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
