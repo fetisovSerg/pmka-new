@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const stages = [
+  {
+    title: 'Доследственная проверка',
+    text: 'Опросы, запросы документов, объяснения. Привлечение адвоката на этой стадии позволяет сформировать корректную позицию до возбуждения дела и избежать необоснованных рисков.',
+  },
+  {
+    title: 'Задержание и мера пресечения',
+    text: 'Срочное вступление в дело, участие в следственных действиях, обжалование избрания заключения под стражу или домашнего ареста.',
+  },
+  {
+    title: 'Предварительное следствие',
+    text: 'Участие в допросах, очных ставках, экспертизах. Обжалование незаконных действий и решений следователя в порядке ст. 125 УПК РФ.',
+  },
+  {
+    title: 'Суд первой инстанции',
+    text: 'Защита в судебном разбирательстве, исследование доказательств, прения сторон, смягчение наказания или оправдание.',
+  },
+  {
+    title: 'Апелляция, кассация, Верховный Суд',
+    text: 'Обжалование приговора и промежуточных судебных решений в вышестоящих инстанциях, включая обращение в Верховный Суд РФ.',
+  },
+  {
+    title: 'Экономические и должностные дела',
+    text: 'Защита по делам о мошенничестве, превышении полномочий, налоговым и коррупционным составам, где важны документальная экспертиза и анализ финансовых операций.',
+  },
+];
+
+const principles = [
+  'Адвокатская тайна: любые сведения от доверителя защищены ст. 8 ФЗ «Об адвокатской деятельности».',
+  'Независимость: адвокат не связан позицией органов следствия и действует только в интересах доверителя.',
+  'Своевременность: раннее вступление в дело сохраняет больше процессуальных возможностей.',
+  'Профессиональная позиция: оценка рисков и построение линии защиты на основе доказательств и закона.',
+];
+---
+
+<BaseLayout title="Уголовная защита — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/individuals" class="hover:text-gold-400 transition-colors">Гражданам</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Уголовная защита</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Уголовная защита
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Защита на всех стадиях уголовного процесса — от доследственной проверки и задержания до суда и Верховного Суда РФ.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Стадии работы</h2>
+        <p class="text-navy-700 text-[15px] sm:text-base leading-7 mb-6 max-w-3xl">
+          Уголовный процесс состоит из последовательных стадий. На каждой из них у защиты есть свои процессуальные инструменты и права.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {stages.map((s) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{s.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">На чём основывается защита</h2>
+        <ul class="space-y-3 text-navy-800 text-[15px] sm:text-base">
+          {principles.map((p) => (
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span><span>{p}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Если в отношении вас или близкого человека проводятся проверочные действия, допрос или задержание — постарайтесь как можно раньше получить консультацию адвоката, чтобы избежать необдуманных заявлений и правильно использовать процессуальные права.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/individuals" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Гражданам»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Срочная консультация
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

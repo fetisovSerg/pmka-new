@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const areas = [
+  {
+    title: 'Восстановление срока принятия наследства',
+    text: 'Подготовка заявлений и доказательств уважительности пропуска срока (болезнь, отсутствие информации, неграмотность и т.д.) и признание права на наследство.',
+  },
+  {
+    title: 'Оспаривание завещаний',
+    text: 'Признание завещания недействительным по мотивам недееспособности наследодателя, порока воли, обмана или нарушения формы составления.',
+  },
+  {
+    title: 'Раздел наследственного имущества',
+    text: 'Определение долей, раздел квартир, домов, земельных участков, бизнеса и денежных вкладов между наследниками, выделение обязательной доли.',
+  },
+  {
+    title: 'Защита прав наследников',
+    text: 'Оспаривание действий нотариуса, признание недостойного наследника отстранённым, установление факта родства и иждивения.',
+  },
+];
+
+const steps = [
+  'Анализ наследственной массы, состава наследников и сроков вступления в наследство.',
+  'Сбор подтверждающих документов: медицинских, архивных, банковских, кадастровых.',
+  'Подготовка искового заявления, ходатайств о проведении посмертной экспертизы при необходимости.',
+  'Представительство в суде общей юрисдикции и сопровождение регистрации прав.',
+];
+---
+
+<BaseLayout title="Наследственные споры — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/individuals" class="hover:text-gold-400 transition-colors">Гражданам</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Наследственные споры</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Наследственные споры
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Защита прав наследников и оспаривание спорных завещаний. Помогаем пройти процедуру вступления в наследство без ошибок.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">С чем чаще всего сталкиваются наследники</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {areas.map((a) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{a.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Как мы действуем</h2>
+        <ul class="space-y-3 text-navy-800 text-[15px] sm:text-base">
+          {steps.map((s) => (
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span><span>{s}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Наследственные споры требуют внимательного отношения к срокам и доказательствам. Чем раньше вы обратитесь за правовой оценкой ситуации, тем больше возможностей сохранить имущество и избежать ошибок.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/individuals" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Гражданам»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Получить консультацию
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

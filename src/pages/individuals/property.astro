@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const disputes = [
+  {
+    title: 'Споры по недвижимости',
+    text: 'Признание права собственности, устранение препятствий в пользовании, споры о границах земельных участков, оспаривание кадастровой стоимости.',
+  },
+  {
+    title: 'Договорные споры и взыскание долгов',
+    text: 'Взыскание задолженности по договорам займа, распискам, купле-продаже, подряду и оказанию услуг. Расторжение и изменение договоров.',
+  },
+  {
+    title: 'Возмещение ущерба',
+    text: 'Взыскание убытков от залива квартиры, ДТП, некачественного ремонта или строительства, защита прав потребителей.',
+  },
+  {
+    title: 'Оспаривание сделок',
+    text: 'Признание сделок недействительными (мнимость, притворность, обман, злоупотребление правом) и применение последствий недействительности.',
+  },
+];
+
+const steps = [
+  'Правовой анализ документов: договоров, расписок, выписок ЕГРН, переписки.',
+  'Досудебная претензия и переговоры — если это ускорит урегулирование.',
+  'Подготовка иска, ходатайств об обеспечительных мерах (арест имущества, запрет регистрации).',
+  'Судебное представительство и обжалование решений в вышестоящих инстанциях.',
+];
+---
+
+<BaseLayout title="Имущественные споры — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/individuals" class="hover:text-gold-400 transition-colors">Гражданам</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Имущественные споры</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Имущественные споры
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Защита права собственности, взыскание задолженности и возмещение ущерба. От претензии до исполнения судебного решения.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Категории имущественных споров</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {disputes.map((d) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{d.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{d.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Порядок работы</h2>
+        <ul class="space-y-3 text-navy-800 text-[15px] sm:text-base">
+          {steps.map((s) => (
+            <li class="flex items-start gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2.5 shrink-0"></span><span>{s}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Своевременное принятие обеспечительных мер часто играет решающую роль в имущественных спорах, помогая сохранить активы до вынесения судебного решения.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/individuals" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Гражданам»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Обсудить спор
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

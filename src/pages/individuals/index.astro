@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const directions = [
+  {
+    title: 'Семейные споры',
+    href: '/individuals/family',
+    desc: 'Расторжение брака, раздел совместного имущества, споры о детях, алиментные обязательства и брачные договоры.',
+    points: ['Раздел имущества', 'Споры о детях', 'Алименты'],
+  },
+  {
+    title: 'Наследственные споры',
+    href: '/individuals/inheritance',
+    desc: 'Восстановление сроков принятия наследства, оспаривание завещаний, раздел наследственного имущества и защита прав наследников.',
+    points: ['Оспаривание завещаний', 'Восстановление сроков', 'Раздел наследства'],
+  },
+  {
+    title: 'Имущественные споры',
+    href: '/individuals/property',
+    desc: 'Споры по недвижимости и договорам, взыскание задолженности, возмещение ущерба и защита права собственности.',
+    points: ['Недвижимость и земля', 'Договоры и долги', 'Возмещение ущерба'],
+  },
+  {
+    title: 'Уголовная защита',
+    href: '/individuals/criminal',
+    desc: 'Представительство и защита на всех стадиях — от доследственной проверки и задержания до суда и Верховного Суда.',
+    points: ['Доследственная проверка', 'Следствие и суд', 'Апелляция и кассация'],
+  },
+];
+---
+
+<BaseLayout title="Гражданам — Первая международная коллегия адвокатов Свердловской области">
+  <main class="bg-cream min-h-screen pb-20">
+    
+    <!-- Шапка -->
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Гражданам</span>
+        </nav>
+        <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-gold-500/30 text-gold-400 text-[11px] font-semibold uppercase tracking-wider mb-4">
+          Защита прав и интересов
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Правовая помощь гражданам
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          В сложных жизненных ситуациях важна хладнокровная и выверенная правовая позиция. Мы разбираем обстоятельства, оцениваем риски и выстраиваем линию защиты или представительства.
+        </p>
+      </div>
+    </section>
+
+    <!-- Основной контент -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <div class="max-w-3xl mb-8">
+          <h2 class="font-serif text-2xl sm:text-3xl text-navy-950 font-bold mb-4">
+            С какими вопросами к нам обращаются
+          </h2>
+          <p class="text-navy-700 text-[15px] sm:text-base leading-7">
+            Мы объясняем юридические процедуры простым языком, согласовываем стратегию и объём работы до начала действий. Любые сведения, полученные от доверителя, охраняются режимом адвокатской тайны.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {directions.map((d) => (
+            <a href={d.href} class="group rounded-xl border border-navy-100 bg-cream/40 p-6 hover:border-gold-400 hover:shadow-md transition-all flex flex-col">
+              <h3 class="font-serif text-xl font-bold text-navy-950 group-hover:text-gold-600 transition-colors mb-3">
+                {d.title}
+              </h3>
+              <p class="text-sm text-navy-700 leading-relaxed mb-5 flex-1">{d.desc}</p>
+              <ul class="space-y-2 text-sm text-navy-800 mb-5">
+                {d.points.map((p) => (
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-500 mt-2 shrink-0"></span>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-600 mt-auto">
+                Подробнее <span>→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Информация на сайте носит справочный характер и не является публичной офертой. Правовая позиция формируется индивидуально после изучения документов и обстоятельств конкретного дела.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> На главную
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Задать вопрос адвокату
+        </a>
+      </div>
+
+    </section>
+  </main>
+</BaseLayout>

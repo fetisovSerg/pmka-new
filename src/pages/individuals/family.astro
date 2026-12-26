@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const areas = [
+  {
+    title: 'Расторжение брака и раздел имущества',
+    text: 'Определение состава совместно нажитого имущества, раздел бизнеса, недвижимости, счетов и обязательств. Оспаривание сделок, совершённых супругом в ущерб общим интересам.',
+  },
+  {
+    title: 'Споры о детях',
+    text: 'Определение места жительства ребёнка, порядок общения с отдельно проживающим родителем, лишение и восстановление родительских прав, вывоз ребёнка за пределы РФ.',
+  },
+  {
+    title: 'Алиментные обязательства',
+    text: 'Взыскание алиментов в долях или твёрдой сумме, изменение размера и порядка уплаты, взыскание задолженности и неустойки.',
+  },
+  {
+    title: 'Брачный договор и соглашения',
+    text: 'Составление, изменение и оспаривание брачных договоров, соглашений о разделе имущества и определении места жительства детей.',
+  },
+];
+
+const process = [
+  { step: '01', title: 'Консультация', text: 'Выслушиваем ситуацию, изучаем документы (свидетельства, выписки, переписку) и определяем правовые риски.' },
+  { step: '02', title: 'Стратегия', text: 'Обсуждаем варианты: переговоры и мировое соглашение или судебная защита. Фиксируем план действий.' },
+  { step: '03', title: 'Подготовка', text: 'Собираем доказательства, формируем исковое заявление или отзыв, при необходимости заявляем обеспечительные меры.' },
+  { step: '04', title: 'Суд и исполнение', text: 'Представляем интересы в суде, обжалуем судебные акты при необходимости и сопровождаем исполнение решения.' },
+];
+---
+
+<BaseLayout title="Семейные споры — ПМКА">
+  <main class="bg-cream min-h-screen pb-20">
+    <section class="bg-navy-950 text-white pt-10 pb-16 sm:pt-14 sm:pb-20 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--color-gold-400,_#c59b27),_transparent_55%)]"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-navy-200 mb-6" aria-label="Навигация">
+          <a href="/" class="hover:text-gold-400 transition-colors">Главная</a>
+          <span class="text-navy-500">/</span>
+          <a href="/individuals" class="hover:text-gold-400 transition-colors">Гражданам</a>
+          <span class="text-navy-500">/</span>
+          <span class="text-gold-400 font-medium">Семейные споры</span>
+        </nav>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 max-w-3xl">
+          Семейные споры
+        </h1>
+        <p class="text-navy-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Деликатное и юридически выверенное сопровождение конфликтов, связанных с браком, детьми и совместным имуществом.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10 space-y-8">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-4">Основные категории дел</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {areas.map((a) => (
+            <div class="rounded-xl border border-navy-100 bg-cream/40 p-5">
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{a.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{a.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-navy-100 p-6 sm:p-10">
+        <h2 class="font-serif text-2xl text-navy-950 font-bold mb-6">Как строится работа</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {process.map((p) => (
+            <div class="rounded-xl border border-navy-100 p-5">
+              <span class="font-serif text-sm font-bold text-gold-600 block mb-2">{p.step}</span>
+              <h3 class="font-serif text-lg font-bold text-navy-950 mb-2">{p.title}</h3>
+              <p class="text-sm text-navy-700 leading-relaxed">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-cream/80 border-l-4 border-gold-500 rounded-r-xl p-5 text-sm text-navy-700 leading-relaxed">
+        <strong class="text-navy-950 font-semibold">Примечание.</strong> Семейные споры часто затрагивают личные интересы и будущее детей. Мы рекомендуем рассматривать переговоры и мировые соглашения как приоритетный путь, если это не противоречит интересам доверителя и ребёнка.
+      </div>
+
+      <div class="pt-6 border-t border-navy-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/individuals" class="text-sm font-medium text-navy-600 hover:text-navy-950 transition-colors inline-flex items-center gap-2">
+          <span>←</span> К разделу «Гражданам»
+        </a>
+        <a href="/#contact" class="w-full sm:w-auto text-center px-6 py-3 rounded-lg bg-gold-500 text-white text-sm font-semibold hover:bg-gold-600 transition-colors">
+          Обсудить ситуацию
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
